@@ -1,0 +1,1488 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>શુભ લગ્ન નિમંત્રણ | Urvi &amp; Kishan</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"/>
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Marcellus&family=Cinzel:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#1a0a05;
+  font-family:'Noto Sans Gujarati','Cormorant Garamond',serif;
+  color:#2b1608;
+  overflow-x:hidden;
+}
+
+/* =========================================
+   EXACT DESIGN TOKENS
+   ========================================= */
+:root{
+  --km-parchment:#fbeeb8;
+  --km-parchment-deep:#f3e19c;
+  --km-maroon:#9a1b41;
+  --km-maroon-deep:#711433;
+  --km-gold:#c9932f;
+  --km-green:#3f4a26;
+  --km-ink:#2b1608;
+  --km-frame-w:clamp(12px,4vw,28px);
+  --max-w:460px;
+}
+
+/* =========================================
+   COVER / ENTRY  (.km-entry)
+   ========================================= */
+#cover{
+  position:fixed;inset:0;z-index:1000;
+  background:#1a0a05;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:opacity .9s ease,visibility .9s ease;
+}
+#cover.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.km-entry-card{
+  position:relative;
+  width:min(100vw,460px);
+  height:100dvh;
+  container-type:size;
+  overflow:hidden;
+}
+.km-entry-art{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:fill;
+  display:block;
+}
+.km-entry-mandala{
+  position:absolute;
+  top:36%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(80%,380px);
+  opacity:.13;
+  mix-blend-mode:multiply;
+  z-index:1;pointer-events:none;
+}
+
+/* Content block — perfectly fits the parchment oval from 15.5% to 49% */
+.km-entry-content{
+  position:absolute;
+  top:15.5%;
+  bottom:49.5%;
+  left:50%;transform:translateX(-50%);
+  width:min(80%,360px);
+  z-index:4;
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  justify-content:space-evenly;
+  gap:0;
+}
+
+/* "|| Shree Ganeshay Namah ||" — small italic serif */
+.km-entry-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(11px,3.2cqw,14px);
+  letter-spacing:.06em;
+  color:var(--km-maroon);opacity:.9;
+  margin:0;
+}
+
+/* Names in Great Vibes — large cursive */
+.km-entry-names{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(32px,11.5cqw,52px);
+  line-height:.98;color:var(--km-maroon-deep);
+  display:flex;flex-direction:column;align-items:center;
+  margin:0;
+}
+.km-entry-amp{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.34em;color:var(--km-gold);
+  line-height:1.2;
+}
+
+/* Thin gold rule below names */
+.km-entry-rule{
+  display:block;
+  width:clamp(36px,12cqw,54px);
+  height:1px;
+  background:var(--km-gold);
+  margin:.2em auto;
+  opacity:.75;
+}
+
+/* Date — Cormorant, medium weight */
+.km-entry-date{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  font-size:clamp(11.5px,3.6cqw,16px);
+  letter-spacing:.03em;color:var(--km-ink);opacity:.92;
+  margin:0;
+}
+
+/* "at VENUE" — small caps */
+.km-entry-city{
+  font-family:'Marcellus',serif;
+  font-size:clamp(9px,2.6cqw,12px);
+  letter-spacing:.08em;
+  color:var(--km-green);
+  opacity:.9;
+  text-transform:uppercase;
+  line-height:1.3;
+}
+.km-entry-city-at{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(9.5px,2.8cqw,12.5px);
+  color:var(--km-maroon);opacity:.85;
+  margin-right:.25em;
+  text-transform:none;letter-spacing:0;
+}
+
+/* CTA button */
+.km-entry-cta{
+  background:var(--km-maroon-deep);
+  border:0;border-radius:999px;
+  box-shadow:0 8px 20px rgba(43,22,8,.24);
+  cursor:pointer;
+  transition:transform .2s ease;
+  margin-top:.2em;
+}
+.km-entry-cta:hover{transform:scale(1.03)}
+.km-entry-cta-inner{
+  display:block;margin:3px;
+  padding:.72rem 1.8rem;
+  font-family:'Marcellus',serif;
+  font-size:clamp(10px,2.9cqw,13px);
+  letter-spacing:.12em;color:var(--km-parchment);
+  text-transform:uppercase;
+  box-shadow:inset 0 0 0 1px rgba(201,147,47,.85);
+  border-radius:999px;
+}
+
+/* =========================================
+   MAIN PAGE WRAPPER
+   ========================================= */
+#main-page{
+  background:var(--km-parchment);
+  width:100%;
+  max-width:var(--max-w);
+  margin:0 auto;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* =========================================
+   FRAME RAIL SYSTEM
+   ========================================= */
+.km-frame{
+  position:relative;
+  padding:calc(var(--km-frame-w) + 2.5rem) 0 calc(var(--km-frame-w) + 3rem);
+}
+.km-frame-rail{position:absolute;background-repeat:round;z-index:2;pointer-events:none}
+.km-frame-rail--top{
+  top:0;left:var(--km-frame-w);right:var(--km-frame-w);
+  height:var(--km-frame-w);
+  background-image:url('assets/rail-top.png');
+  background-size:auto 100%;
+}
+.km-frame-rail--bottom{
+  bottom:0;left:var(--km-frame-w);right:var(--km-frame-w);
+  height:var(--km-frame-w);
+  background-image:url('assets/rail-bottom.png');
+  background-size:auto 100%;
+}
+.km-frame-rail--left{
+  left:0;top:var(--km-frame-w);bottom:var(--km-frame-w);
+  width:var(--km-frame-w);
+  background-image:url('assets/rail-left.png');
+  background-size:100% auto;
+}
+.km-frame-rail--right{
+  right:0;top:var(--km-frame-w);bottom:var(--km-frame-w);
+  width:var(--km-frame-w);
+  background-image:url('assets/rail-right.png');
+  background-size:100% auto;
+}
+.km-frame-corner{
+  position:absolute;z-index:3;pointer-events:none;
+  width:var(--km-frame-w);height:var(--km-frame-w);
+  background-size:contain;background-repeat:no-repeat;
+}
+.km-frame-corner--tl{top:0;left:0;background-image:url('assets/corner-tl.png')}
+.km-frame-corner--tr{top:0;right:0;background-image:url('assets/corner-tr.png')}
+.km-frame-corner--bl{bottom:0;left:0;background-image:url('assets/corner-bl.png')}
+.km-frame-corner--br{bottom:0;right:0;background-image:url('assets/corner-br.png')}
+
+.km-container{
+  max-width:400px;margin:0 auto;
+  padding:0 calc(var(--km-frame-w) + .9rem);
+  text-align:center;
+}
+
+.km-divider{
+  display:block;
+  width:min(72%,340px);height:auto;
+  margin:2rem auto 1.8rem;
+  opacity:.85;
+}
+
+/* =========================================
+   SECTION 1 — HERO
+   ========================================= */
+.km-hero{
+  background:#1a0a05;
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  max-width:100%;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+/* BG video at 100% full color & visibility — perfectly centered */
+.km-hero-bgvideo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  z-index:0;
+  pointer-events:none;
+  opacity:1;
+}
+
+.km-petal{
+  position:absolute;top:-30px;pointer-events:none;
+  animation:petalFall linear infinite;font-size:.85rem;opacity:.7;z-index:4;
+}
+@keyframes petalFall{
+  0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:.85}
+  100%{transform:translateY(95vh) rotate(600deg) translateX(20px);opacity:0}
+}
+
+.km-bird{
+  position:absolute;width:18px;height:10px;opacity:.45;
+  animation:birdFly linear infinite;z-index:2;pointer-events:none;
+}
+@keyframes birdFly{from{left:-8%}to{left:108%}}
+
+.km-hero-content{
+  position:absolute;
+  top:24%;
+  left:0;
+  right:0;
+  margin:0 auto;
+  width:min(calc(100% - 1.5rem),380px);
+  text-align:center;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:0 .5rem;
+}
+
+.km-hero-invocation{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--km-maroon);
+  font-size:clamp(.95rem,3.8vw,1.15rem);
+  letter-spacing:.05em;
+  margin:0 0 .35rem;
+}
+.km-hero-names{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:.1rem 0;
+}
+.km-hero-name{
+  font-family:'Great Vibes',cursive;
+  color:var(--km-maroon);
+  font-size:clamp(2.9rem,12vw,4.1rem);
+  line-height:1.02;display:block;
+  opacity:0;transform:translateY(14px);
+  animation:nameIn 1s ease forwards;
+}
+.km-hero-name.n1{animation-delay:.3s}
+.km-hero-name.n2{animation-delay:1.1s}
+.km-hero-amp{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--km-gold);
+  font-size:clamp(1.15rem,4.8vw,1.55rem);
+  line-height:1.2;
+  margin:.05rem 0;
+  opacity:0;animation:nameIn .8s ease .8s forwards;
+}
+@keyframes nameIn{to{opacity:1;transform:translateY(0)}}
+
+.km-hero-date{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  color:var(--km-ink);
+  font-size:clamp(1.02rem,4vw,1.25rem);
+  letter-spacing:.04em;
+  margin-top:.7rem;
+}
+.km-hero-rule{
+  width:clamp(38px,12vw,54px);
+  height:1px;
+  background:var(--km-gold);
+  margin:.6rem auto .55rem;
+  opacity:.75;
+}
+.km-hero-venue{
+  margin-top:0;
+  padding-top:0;
+  position:relative;
+  display:inline-block;
+  max-width:88%;
+  text-align:center;
+}
+.km-hero-venue-at{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--km-maroon);
+  font-size:clamp(.88rem,3.4vw,1.02rem);
+  margin-right:.25em;
+}
+.km-hero-venue-name{
+  font-family:'Marcellus','Cormorant Garamond',serif;
+  font-size:clamp(.78rem,2.9vw,.92rem);
+  letter-spacing:.08em;
+  color:var(--km-maroon);
+  text-transform:uppercase;
+  line-height:1.45;
+  display:inline;
+}
+
+.km-hero-poster{
+  position:relative;width:100%;
+  aspect-ratio:16/10;
+  background-image:url('assets/hero-poster.jpg.jpeg');
+  background-size:cover;background-position:center bottom;
+  margin-top:.5rem;
+  z-index:4;
+}
+.km-hero-poster::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:38%;
+  background:linear-gradient(180deg,var(--km-parchment) 0%,rgba(251,238,184,0) 100%);
+  pointer-events:none;
+}
+
+/* =========================================
+   SECTION 2 — THE COUPLE
+   ========================================= */
+.km-couple{background:var(--km-parchment)}
+
+.km-scenery{
+  width:100%;height:clamp(36px,9vw,58px);
+  background-image:url('assets/temple-scenery.png');
+  background-size:auto 100%;background-repeat:repeat-x;
+  opacity:.22;pointer-events:none;
+}
+.km-scenery.flip{transform:scaleY(-1)}
+
+.km-couple-heading{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  color:var(--km-maroon-deep);
+  font-size:clamp(1.6rem,7vw,2.2rem);
+  line-height:1.15;margin:0 0 .4rem;
+}
+.km-couple-sub{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:500;
+  color:var(--km-green);
+  font-size:clamp(.85rem,3.2vw,1rem);
+  margin:0 0 2rem;
+}
+
+.km-couple-card{
+  width:min(72vw,300px);
+  aspect-ratio:1226/1751;
+  position:relative;
+  margin:0 auto;
+}
+.km-couple-halo{
+  position:absolute;inset:-12%;
+  background:radial-gradient(ellipse at center,rgba(201,147,47,.25) 0%,transparent 70%);
+  pointer-events:none;
+}
+.km-couple-photo-window{
+  position:absolute;inset:0;
+  -webkit-mask-image:url('assets/arch-photo-mask.png');
+  mask-image:url('assets/arch-photo-mask.png');
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  overflow:hidden;
+}
+.km-couple-photo-window.mirror{
+  -webkit-mask-image:url('assets/arch-photo-mask-mirrored.png');
+  mask-image:url('assets/arch-photo-mask-mirrored.png');
+}
+.km-couple-portrait{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.km-couple-portrait.groom{
+  object-position:76% 18%;
+  transform:scale(1.38);
+}
+.km-couple-portrait.bride{
+  object-position:28% 22%;
+  transform:scale(1.42);
+}
+.km-couple-ornament{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:fill;z-index:2;pointer-events:none;
+}
+
+.km-couple-info{margin-top:.8rem;text-align:center}
+.km-couple-role{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  font-size:.78rem;letter-spacing:.04em;
+  color:var(--km-maroon);
+  opacity:.9;margin-bottom:.2rem;
+}
+.km-couple-name{
+  font-family:'Great Vibes',cursive;
+  color:var(--km-maroon);
+  font-size:clamp(1.6rem,6vw,2.1rem);
+  line-height:1.2;
+}
+.km-couple-parents{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:600;
+  color:var(--km-green);
+  font-size:clamp(.82rem,3vw,.95rem);
+  line-height:1.55;margin-top:.3rem;
+}
+
+/* =========================================
+   SECTION 3 — COUNTDOWN
+   ========================================= */
+.km-countdown{background:var(--km-parchment);position:relative;overflow:hidden}
+.km-countdown-stage{position:relative}
+.km-countdown-panel{display:block;width:100%;height:auto}
+
+.km-countdown-niches{
+  position:absolute;bottom:18%;left:0;right:0;
+  display:flex;justify-content:center;
+  gap:clamp(2%,5vw,6%);padding:0 8%;z-index:2;
+}
+.km-countdown-unit{display:flex;flex-direction:column;align-items:center;flex:1;max-width:72px}
+.km-countdown-value{
+  font-family:'Cinzel',serif;font-weight:700;
+  font-size:clamp(.85rem,5.3vw,3rem);
+  color:#743104;text-shadow:0 .03em 0 rgba(238,168,96,.8);line-height:1;
+}
+.km-countdown-label{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:600;
+  font-size:clamp(.55rem,2.2vw,.75rem);
+  color:#743104;
+  margin-top:.12rem;
+  text-align:center;
+  display:block;
+}
+.km-countdown-sacred{
+  position:absolute;
+  top:64%;left:50%;transform:translate(-50%,-50%);
+  width:auto;max-width:82%;text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.05rem,4vw,1.65rem);
+  color:#743104;
+  background:rgba(251,238,184,.9);
+  padding:.22rem 1.1rem;
+  border-radius:999px;
+  box-shadow:0 2px 10px rgba(43,22,8,.22);
+  white-space:nowrap;
+  display:none;
+}
+
+/* =========================================
+   SECTION 4 — WEDDING JOURNEY
+   ========================================= */
+.km-events{
+  background-color:var(--km-parchment);
+  position:relative;overflow:hidden;
+}
+.km-events-toile{
+  position:absolute;inset:0;
+  background-image:url('assets/temple-toile.png');
+  background-size:100% auto;
+  background-repeat:repeat-y;
+  background-position:center top;
+  mix-blend-mode:multiply;
+  opacity:.75;
+  pointer-events:none;
+}
+.km-events-kolam{
+  position:absolute;inset:0;
+  background-image:url('assets/kolam-tile-ref.png');
+  background-size:clamp(92px,24vw,120px);
+  background-repeat:repeat;
+  mix-blend-mode:multiply;
+  opacity:.38;
+  pointer-events:none;
+}
+
+.km-events-heading{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  color:var(--km-maroon-deep);
+  font-size:clamp(1.5rem,6.5vw,2.1rem);
+  line-height:1.2;margin:0 0 .5rem;
+  display:block;text-align:center;
+}
+.km-events-sub{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:500;
+  color:var(--km-green);
+  font-size:clamp(.85rem,3.2vw,1rem);
+  margin:0 0 1.5rem;
+}
+
+.km-events-trail{
+  position:relative;
+  display:flex;flex-direction:column;gap:0;
+  padding:.5rem calc(var(--km-frame-w) + .4rem) 1.5rem;
+}
+
+/* Center footprint path — cleanly separated in the 14% middle lane */
+.km-fp-path{
+  position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:24px;
+  display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;overflow:hidden;
+}
+.km-fp{
+  width:11px;height:14px;flex-shrink:0;
+  background-size:contain;background-repeat:no-repeat;
+  opacity:.85;margin:3px 0;
+}
+.km-fp.l{background-image:url('assets/yatra-foot-left.png');align-self:flex-start}
+.km-fp.r{background-image:url('assets/yatra-foot-right.png');align-self:flex-end}
+
+/* Event stop: 43% left, 14% center lane for footprints, 43% right -> zero overlap */
+.km-event-stop{
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:3;padding:.5rem 0;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.km-event-stop.in{opacity:1;transform:translateY(0)}
+.km-event-stop.lft{flex-direction:row}
+.km-event-stop.rgt{flex-direction:row-reverse}
+
+.km-event-medallion-col{
+  width:42%;display:flex;justify-content:flex-end;align-items:center;
+}
+.km-event-stop.rgt .km-event-medallion-col{justify-content:flex-start}
+
+.km-event-medallion{
+  width:clamp(56px,14.5vw,76px);
+  aspect-ratio:1;border-radius:50%;
+  background:var(--km-parchment);
+  box-shadow:0 0 0 1px rgba(201,147,47,.4);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.km-event-medallion img{width:62%;height:62%;object-fit:contain}
+.km-event-stop.active .km-event-medallion{
+  background:linear-gradient(135deg,rgba(201,147,47,.35),rgba(201,147,47,.12));
+  box-shadow:0 0 0 2px rgba(201,147,47,.85),0 0 18px rgba(201,147,47,.3);
+}
+
+.km-event-card{
+  width:43%;display:flex;flex-direction:column;
+  text-align:left;align-items:flex-start;
+  min-width:0;
+}
+.km-event-stop.rgt .km-event-card{
+  text-align:right;align-items:flex-end;
+}
+.km-event-name{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  color:var(--km-maroon-deep);
+  font-size:clamp(.98rem,4.1vw,1.25rem);
+  line-height:1.2;margin-bottom:.2rem;
+}
+.km-event-dt{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:600;
+  color:var(--km-maroon);
+  font-size:clamp(.76rem,2.9vw,.9rem);
+  margin-bottom:.15rem;line-height:1.35;
+}
+.km-event-venue{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:500;
+  color:var(--km-green);
+  font-size:clamp(.72rem,2.7vw,.86rem);
+  margin-bottom:.4rem;
+}
+.km-event-map-btn{
+  display:inline-flex;align-items:center;gap:.25rem;
+  min-height:30px;padding:.28rem .75rem;
+  border:1px solid var(--km-gold);border-radius:999px;
+  font-family:'Marcellus',serif;font-size:.58rem;letter-spacing:.08em;
+  color:var(--km-maroon);text-transform:uppercase;
+  text-decoration:none;cursor:pointer;background:transparent;
+  transition:all .2s;
+}
+.km-event-map-btn:hover,.km-event-stop.active .km-event-map-btn{
+  background:var(--km-gold);color:#fff;border-color:var(--km-gold);
+}
+.km-ev-gap{height:22px}
+
+/* =========================================
+   SECTION 5 — GALLERY
+   ========================================= */
+.km-gallery{
+  background:var(--km-parchment);
+  position:relative;overflow:hidden;
+  padding-bottom:2.5rem;
+}
+.km-toranam{
+  position:relative;left:0;width:100%;
+  height:clamp(68px,19vw,80px);
+  background-image:url('assets/toranam-strip.webp');
+  background-repeat:repeat-x;background-size:auto 100%;
+  animation:toranamSway 7.5s ease-in-out infinite;
+  margin-bottom:1rem;
+}
+@keyframes toranamSway{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg)}}
+
+.km-gallery-weave{
+  position:absolute;inset:0;
+  background-image:url('assets/pattu-silk-tile.png');
+  background-size:clamp(140px,45vw,220px);
+  opacity:.62;pointer-events:none;
+}
+.km-gallery-parasol{
+  position:absolute;
+  top:52px;right:6px;
+  width:clamp(85px,24vw,115px);
+  opacity:.35;z-index:1;pointer-events:none;
+  animation:parasol 4s ease-in-out infinite;
+}
+@keyframes parasol{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+
+.km-mote{
+  position:absolute;width:4px;height:4px;
+  background:var(--km-gold);border-radius:50%;
+  animation:moteFloat linear infinite;pointer-events:none;opacity:.7;
+}
+@keyframes moteFloat{
+  0%{transform:translate(0,0) scale(1);opacity:.7}
+  50%{transform:translate(10px,-30px) scale(1.5);opacity:1}
+  100%{transform:translate(-5px,-60px) scale(.5);opacity:0}
+}
+
+.km-gallery-heading{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  color:var(--km-maroon-deep);
+  font-size:clamp(1.6rem,7vw,2.2rem);
+  line-height:1.2;margin:0 0 .3rem;
+}
+.km-gallery-sub{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:500;
+  color:var(--km-green);font-size:clamp(.85rem,3.2vw,1rem);
+}
+
+.km-gallery-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(10px,3vw,18px);
+  padding:0 clamp(1rem,5vw,2rem);
+  position:relative;z-index:2;
+}
+.km-g-full{grid-column:1/-1}
+
+.km-gallery-frame{
+  position:relative;overflow:hidden;cursor:pointer;
+  aspect-ratio:4/5;
+  box-shadow:
+    0 0 0 1px rgba(201,147,47,.9),
+    inset 0 0 0 6px rgba(253,246,222,.92),
+    inset 0 0 0 7px rgba(201,147,47,.45),
+    inset 0 0 22px rgba(43,22,8,.1);
+  opacity:0;transform:scale(.96);
+  transition:opacity .5s ease,transform .5s ease,box-shadow .2s;
+}
+.km-gallery-frame::before,.km-gallery-frame::after{
+  content:'';position:absolute;
+  width:13px;height:13px;
+  border:2px solid var(--km-gold);
+  z-index:3;pointer-events:none;
+}
+.km-gallery-frame::before{top:6px;left:6px;border-right:0;border-bottom:0}
+.km-gallery-frame::after{bottom:6px;right:6px;border-left:0;border-top:0}
+.km-g-full .km-gallery-frame{aspect-ratio:4/3}
+.km-gallery-frame.in{opacity:1;transform:scale(1)}
+.km-gallery-frame:hover{transform:scale(1.02) !important}
+.km-gallery-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.km-gallery-frame-num{
+  position:absolute;bottom:10px;right:10px;
+  font-family:'Marcellus',serif;font-size:.54rem;letter-spacing:.08em;
+  color:#fdf6de;background:rgba(43,22,8,.55);
+  padding:2px 6px;border-radius:4px;z-index:2;
+}
+
+/* =========================================
+   LIGHTBOX
+   ========================================= */
+#lightbox{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.93);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;backdrop-filter:blur(5px);
+}
+#lightbox.open{display:flex}
+.lb-wrap{position:relative;max-width:92vw;max-height:82vh}
+.lb-img{width:100%;height:100%;object-fit:contain;max-height:78vh;border:1.5px solid var(--km-gold);display:block}
+.lb-close{
+  position:absolute;top:-16px;right:-12px;
+  background:var(--km-maroon);border:1.5px solid var(--km-gold);
+  border-radius:50%;width:34px;height:34px;
+  cursor:pointer;color:#fbeeb8;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-nav{display:flex;gap:2rem;margin-top:1rem}
+.lb-nav button{
+  background:var(--km-maroon);border:1px solid var(--km-gold);
+  color:#fbeeb8;padding:.45rem 1.4rem;border-radius:999px;
+  cursor:pointer;font-family:'Marcellus',serif;font-size:.68rem;letter-spacing:.1em;
+}
+.lb-counter{color:var(--km-gold);font-family:'Marcellus',serif;font-size:.68rem;letter-spacing:.15em;margin-top:.5rem}
+
+/* =========================================
+   SECTION 6 — RSVP
+   ========================================= */
+.km-rsvp{background:var(--km-parchment)}
+.km-rsvp-silk{
+  background-image:url('assets/pattu-silk-tile.png');
+  background-size:clamp(140px,45vw,220px);
+}
+.km-rsvp-heading{
+  font-family:'Great Vibes',cursive;
+  color:var(--km-maroon);
+  font-size:clamp(1.9rem,8vw,2.8rem);
+  line-height:1.2;margin:0 0 .4rem;
+}
+.km-rsvp-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:var(--km-green);font-size:clamp(.85rem,3.2vw,1rem);
+  margin:0 0 1.5rem;
+}
+.km-rsvp-slip-shadow{
+  filter:drop-shadow(0 10px 22px rgba(43,22,8,.16));
+}
+.km-rsvp-slip{
+  clip-path:polygon(
+    13px 0,calc(100% - 13px) 0,100% 13px,
+    100% calc(100% - 13px),calc(100% - 13px) 100%,
+    13px 100%,0 calc(100% - 13px),0 13px
+  );
+  background:linear-gradient(178deg,#fdf6de,#fbf0cd);
+  border:1px solid rgba(201,147,47,.5);
+  padding:clamp(1.15rem,4.5vw,1.5rem) clamp(1rem,4vw,1.4rem) clamp(1.25rem,4.5vw,1.6rem);
+}
+
+.km-rsvp-choices{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.km-rsvp-choice{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.68rem .8rem;
+  border:1px solid rgba(201,147,47,.45);border-radius:0;
+  background:transparent;cursor:pointer;transition:all .2s;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.98rem,4vw,1.08rem);
+  color:var(--km-ink);font-style:italic;
+  text-align:left;width:100%;
+}
+.km-rsvp-choice:hover{border-color:var(--km-gold);background:rgba(201,147,47,.06)}
+.km-rsvp-choice.is-on{background:rgba(201,147,47,.14);border-color:var(--km-gold);color:var(--km-maroon-deep)}
+.km-rsvp-diamond{
+  width:11px;height:11px;border:1.5px solid var(--km-gold);
+  transform:rotate(45deg);flex-shrink:0;transition:background .2s;
+}
+.km-rsvp-choice.is-on .km-rsvp-diamond{background:var(--km-maroon);border-color:var(--km-maroon)}
+
+.km-rsvp-form{display:none;animation:fadeUp .4s ease}
+.km-rsvp-form.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+.km-form-group{margin-bottom:.9rem}
+.km-form-label{
+  display:block;font-family:'Marcellus',serif;font-size:.62rem;
+  letter-spacing:.15em;color:var(--km-maroon);margin-bottom:.3rem;text-transform:uppercase;
+}
+.km-form-input,.km-form-select{
+  width:100%;padding:.6rem .8rem;
+  border:1px solid rgba(201,147,47,.45);border-radius:0;
+  background:rgba(253,246,222,.7);
+  font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--km-ink);
+  outline:none;transition:border-color .2s;
+}
+.km-form-input:focus,.km-form-select:focus{border-color:var(--km-gold)}
+.km-form-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+
+.km-rsvp-fns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.km-fn-btn{
+  padding:.35rem .75rem;border:1px solid rgba(201,147,47,.45);border-radius:999px;
+  cursor:pointer;font-family:'Marcellus',serif;font-size:.58rem;letter-spacing:.08em;
+  color:var(--km-green);background:transparent;transition:all .2s;text-transform:uppercase;
+}
+.km-fn-btn.on{background:var(--km-maroon);color:#fbeeb8;border-color:var(--km-maroon)}
+
+.km-rsvp-submit{
+  width:100%;margin-top:1rem;
+  padding:.8rem 1.2rem;
+  border:1px solid var(--km-maroon-deep);border-radius:0;
+  background:var(--km-maroon);color:var(--km-parchment);
+  font-family:'Marcellus',serif;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;cursor:pointer;transition:all .2s;opacity:1;
+}
+.km-rsvp-submit:disabled{opacity:.4;cursor:not-allowed}
+.km-rsvp-submit:not(:disabled):hover{background:var(--km-maroon-deep)}
+
+.km-rsvp-regret{display:none;text-align:center;padding:1.2rem 0}
+.km-rsvp-success{text-align:center;padding:2rem 1rem;display:none}
+.km-rsvp-success.show{display:block}
+.km-rsvp-success-icon{font-size:3rem;margin-bottom:.5rem}
+.km-rsvp-success-msg{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--km-maroon)}
+.km-rsvp-success-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:var(--km-green);margin-top:.4rem}
+
+/* =========================================
+   SECTION 7 — VIDEO
+   ========================================= */
+.km-video{background:var(--km-parchment);position:relative;overflow:hidden}
+.km-video-wall{position:relative;cursor:pointer}
+.km-video-wall img{display:block;width:100%;height:auto}
+.km-video-opening{
+  position:absolute;
+  left:14.733%;top:29.7%;
+  width:69.667%;height:59.1%;
+  background:#1a120a;overflow:hidden;
+}
+.km-video-opening video{display:block;width:100%;height:100%;object-fit:cover;border:none}
+.km-video-play-overlay{
+  position:absolute;
+  left:14.733%;top:29.7%;
+  width:69.667%;height:59.1%;
+  display:flex;align-items:center;justify-content:center;
+  z-index:3;pointer-events:none;
+  background:rgba(26,18,10,.35);
+  transition:opacity .3s;
+}
+.km-video-play-overlay.hidden{opacity:0;pointer-events:none}
+.km-video-play-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(201,147,47,.92);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  pointer-events:all;
+}
+.km-video-play-btn svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+
+/* =========================================
+   SECTION 8 — FOOTER
+   ========================================= */
+.km-footer{background:#f9e7ae;position:relative;overflow:hidden}
+.km-footer-card{position:relative}
+.km-footer-art{display:block;width:100%;height:auto}
+
+/* Fixed centering: NO transform-overriding .reveal on the positioned wrapper itself */
+.km-footer-greeting{
+  position:absolute;
+  top:18%;left:50%;transform:translateX(-50%);
+  width:82%;text-align:center;
+}
+.km-footer-greet-lead{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:600;
+  color:var(--km-green);
+  font-size:clamp(.82rem,3.5vw,1rem);
+  line-height:1.6;display:block;
+  text-align:center;
+}
+.km-footer-greet-main{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:700;
+  color:var(--km-maroon);
+  font-size:clamp(1.3rem,6vw,1.9rem);
+  line-height:1.3;display:block;
+  text-align:center;margin-top:.3rem;
+}
+.km-footer-greet-mark{
+  font-family:'Noto Sans Gujarati',sans-serif;
+  font-weight:600;
+  color:var(--km-maroon-deep);
+  font-size:clamp(.78rem,3.2vw,.95rem);
+  letter-spacing:.02em;margin-top:.6em;display:block;
+  text-align:center;
+}
+.km-footer-credit{
+  position:absolute;
+  top:37%;left:50%;transform:translateX(-50%);
+  width:78%;text-align:center;
+}
+.km-footer-credit-lead{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--km-green);
+  font-size:clamp(.8rem,3.4vw,1rem);
+  line-height:1.4;display:block;
+}
+.km-footer-credit-brand{
+  font-family:'Marcellus',serif;
+  color:var(--km-maroon-deep);letter-spacing:.04em;
+}
+.km-footer-credit-cta{
+  display:inline-block;margin-top:.45rem;
+  font-family:'Marcellus',serif;
+  color:var(--km-maroon-deep);
+  font-size:clamp(.8rem,3.4vw,1rem);
+  border-bottom:1.5px solid var(--km-gold);
+  padding-bottom:.16em;cursor:pointer;text-decoration:none;
+}
+
+/* =========================================
+   FLOATING CONTROLS (below cover z-index)
+   ========================================= */
+.km-floating-order{
+  position:fixed;bottom:1.4rem;left:1rem;z-index:800;
+  background:var(--km-maroon);color:#fbeeb8;
+  padding:.5rem 1rem;border-radius:999px;
+  font-family:'Marcellus',serif;font-size:.62rem;letter-spacing:.1em;
+  box-shadow:0 4px 15px rgba(0,0,0,.4);
+  cursor:pointer;text-decoration:none;text-transform:uppercase;
+  display:flex;align-items:center;gap:.35rem;
+  border:1px solid rgba(201,147,47,.6);
+  animation:pulseBadge 3s ease-in-out infinite;
+}
+@keyframes pulseBadge{0%,100%{box-shadow:0 4px 15px rgba(0,0,0,.4)}50%{box-shadow:0 4px 25px rgba(201,147,47,.35)}}
+
+.km-floating-audio{
+  position:fixed;bottom:1.4rem;right:1rem;z-index:800;
+  width:52px;height:52px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--km-gold);cursor:pointer;
+  box-shadow:0 4px 15px rgba(0,0,0,.4);transition:transform .2s;
+  background:var(--km-parchment);padding:0;
+}
+.km-floating-audio:hover{transform:scale(1.1)}
+.km-floating-audio img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* =========================================
+   SCROLL REVEAL
+   ========================================= */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div id="cover">
+  <div class="km-entry-card">
+    <img class="km-entry-art" src="assets/entry-card.jpg.jpeg" alt=""/>
+    <img class="km-entry-mandala" src="assets/mandala-gold.webp" alt=""/>
+    <div class="km-entry-content">
+      <div class="km-entry-label">|| Shree Ganeshay Namah ||</div>
+      <div class="km-entry-names">
+        <span>Urvi</span>
+        <span class="km-entry-amp">&amp;</span>
+        <span>Kishan</span>
+      </div>
+      <div class="km-entry-rule"></div>
+      <div class="km-entry-date">Friday, December 11, 2026</div>
+      <div class="km-entry-city"><span class="km-entry-city-at">at</span>"Shreeji Farm", Junagadh</div>
+      <button class="km-entry-cta" onclick="openInvitation()">
+        <span class="km-entry-cta-inner">Open Invitation</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN PAGE ==================== -->
+<div id="main-page">
+
+  <!-- ── HERO ── -->
+  <section class="km-hero">
+    <!-- Background video (100% full color & visibility) -->
+    <video class="km-hero-bgvideo" autoplay muted loop playsinline preload="auto">
+      <source src="assets/Kishvi.mp4" type="video/mp4"/>
+    </video>
+
+    <!-- Crisp SVG Birds -->
+    <svg class="km-bird" style="top:18%;animation-duration:9s;animation-delay:0s" viewBox="0 0 24 12" fill="none">
+      <path d="M1 8 Q6 1 12 6 Q18 1 23 8" stroke="#c9932f" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="km-bird" style="top:32%;animation-duration:12s;animation-delay:4s" viewBox="0 0 24 12" fill="none">
+      <path d="M1 8 Q6 1 12 6 Q18 1 23 8" stroke="#9a1b41" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="km-hero-content">
+      <p class="km-hero-invocation">|| Shree Ganeshay Namah ||</p>
+      <div class="km-hero-names">
+        <span class="km-hero-name n1">Urvi</span>
+        <span class="km-hero-amp">&amp;</span>
+        <span class="km-hero-name n2">Kishan</span>
+      </div>
+      <p class="km-hero-date">Friday, December 11, 2026</p>
+      <div class="km-hero-rule"></div>
+      <div class="km-hero-venue">
+        <span class="km-hero-venue-at">at</span>
+        <span class="km-hero-venue-name">"SHREEJI FARM", JUNAGADH, GUJARAT, INDIA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE COUPLE ── -->
+  <section class="km-couple">
+    <div class="km-frame">
+      <div class="km-frame-rail km-frame-rail--top"></div>
+      <div class="km-frame-rail km-frame-rail--bottom"></div>
+      <div class="km-frame-rail km-frame-rail--left"></div>
+      <div class="km-frame-rail km-frame-rail--right"></div>
+      <div class="km-frame-corner km-frame-corner--tl"></div>
+      <div class="km-frame-corner km-frame-corner--tr"></div>
+      <div class="km-frame-corner km-frame-corner--bl"></div>
+      <div class="km-frame-corner km-frame-corner--br"></div>
+
+      <div class="km-scenery" style="margin-bottom:1.2rem"></div>
+
+      <svg class="km-bird" style="top:16%;animation-duration:11s;animation-delay:0s" viewBox="0 0 24 12" fill="none">
+        <path d="M1 8 Q6 1 12 6 Q18 1 23 8" stroke="#c9932f" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="km-bird" style="top:33%;animation-duration:14s;animation-delay:5s" viewBox="0 0 24 12" fill="none">
+        <path d="M1 8 Q6 1 12 6 Q18 1 23 8" stroke="#c9932f" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="km-container">
+        <h2 class="km-couple-heading reveal">The Couple</h2>
+        <p class="km-couple-sub reveal d1">Two hearts, one beautiful beginning.</p>
+
+        <!-- Urvi -->
+        <div class="km-couple-card reveal d2">
+          <div class="km-couple-halo"></div>
+          <div class="km-couple-photo-window">
+            <img class="km-couple-portrait bride" src="assets/image_5.jpeg" alt="Urvi"/>
+          </div>
+          <img class="km-couple-ornament" src="assets/peacock-arch.webp" alt=""/>
+        </div>
+        <div class="km-couple-info reveal d3">
+          <div class="km-couple-role">સુપુત્રી · જૂનાગઢ</div>
+          <div class="km-couple-name">Urvi</div>
+          <div class="km-couple-parents">અ.સૌ. હિનાબેન તથા<br/>શ્રી જ્યોતિન્દ્રભાઈ દિનેશભાઈ કોટેચા</div>
+        </div>
+
+        <img class="km-divider" src="assets/gold-divider.webp" alt=""/>
+
+        <!-- Kishan -->
+        <div class="km-couple-card reveal d2" style="margin-top:.5rem">
+          <div class="km-couple-halo"></div>
+          <div class="km-couple-photo-window mirror">
+            <img class="km-couple-portrait groom" src="assets/image_5.jpeg" alt="Kishan"/>
+          </div>
+          <img class="km-couple-ornament" src="assets/peacock-arch.webp" alt="" style="transform:scaleX(-1)"/>
+        </div>
+        <div class="km-couple-info reveal d3">
+          <div class="km-couple-role">સુપુત્ર · રાજકોટ નિવાસી</div>
+          <div class="km-couple-name">Kishan</div>
+          <div class="km-couple-parents">અ.સૌ. હેમાબેન તથા<br/>શ્રી નરેન્દ્રભાઈ પ્રભુદાસભાઈ અભાણી</div>
+        </div>
+      </div>
+
+      <div class="km-scenery flip" style="margin-top:1.2rem"></div>
+    </div>
+  </section>
+
+  <!-- ── COUNTDOWN ── -->
+  <section class="km-countdown">
+    <div class="km-countdown-stage">
+      <img class="km-countdown-panel" src="assets/countdown-wall.webp" alt="Muhurtham Countdown"/>
+      <div class="km-countdown-niches" id="cdNiches">
+        <div class="km-countdown-unit"><span class="km-countdown-value" id="cdD">--</span><span class="km-countdown-label">દિવસ</span></div>
+        <div class="km-countdown-unit"><span class="km-countdown-value" id="cdH">--</span><span class="km-countdown-label">કલાક</span></div>
+        <div class="km-countdown-unit"><span class="km-countdown-value" id="cdM">--</span><span class="km-countdown-label">મિનિટ</span></div>
+        <div class="km-countdown-unit"><span class="km-countdown-value" id="cdS">--</span><span class="km-countdown-label">સેકન્ડ</span></div>
+      </div>
+      <p class="km-countdown-sacred" id="cdSacred">શુભ મુહૂર્ત આવી ગયું છે</p>
+    </div>
+  </section>
+
+  <!-- ── WEDDING JOURNEY ── -->
+  <section class="km-events">
+    <div class="km-events-toile"></div>
+    <div class="km-events-kolam"></div>
+    <div class="km-frame">
+      <div class="km-frame-rail km-frame-rail--top"></div>
+      <div class="km-frame-rail km-frame-rail--bottom"></div>
+      <div class="km-frame-rail km-frame-rail--left"></div>
+      <div class="km-frame-rail km-frame-rail--right"></div>
+      <div class="km-frame-corner km-frame-corner--tl"></div>
+      <div class="km-frame-corner km-frame-corner--tr"></div>
+      <div class="km-frame-corner km-frame-corner--bl"></div>
+      <div class="km-frame-corner km-frame-corner--br"></div>
+
+      <div class="km-container" style="text-align:center;margin-bottom:.5rem">
+        <h2 class="km-events-heading reveal">॥ મંગલ અવસર ॥</h2>
+        <p class="km-events-sub reveal d1">આપની સ્નેહભરી ઉપસ્થિતિ અમારા આનંદને દ્વિગુણિત કરશે.</p>
+      </div>
+
+      <div class="km-events-trail" id="eventsTrail">
+        <div class="km-fp-path" id="fpPath"></div>
+
+        <!-- ૧. સાંજીના ગીત -->
+        <div class="km-event-stop lft" id="ev1">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="સાંજીના ગીત"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">સાંજીના ગીત</div>
+            <div class="km-event-dt">તા. ૧૦-૧૨-૨૦૨૬, ગુરૂવાર · સાંજે ૪-૦૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૨. મંડપ રોપણ -->
+        <div class="km-event-stop rgt" id="ev2">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="મંડપ રોપણ"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">મંડપ રોપણ</div>
+            <div class="km-event-dt">તા. ૧૦-૧૨-૨૦૨૬, ગુરૂવાર · સાંજે ૪-૩૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૩. મામેરા -->
+        <div class="km-event-stop lft" id="ev3">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="મામેરા"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">મામેરા</div>
+            <div class="km-event-dt">તા. ૧૦-૧૨-૨૦૨૬, ગુરૂવાર · સાંજે ૫-૩૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૪. પીઠી -->
+        <div class="km-event-stop rgt" id="ev4">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="પીઠી"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">પીઠી</div>
+            <div class="km-event-dt">તા. ૧૦-૧૨-૨૦૨૬, ગુરૂવાર · સાંજે ૬-૦૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૫. દાંડિયા રાસ -->
+        <div class="km-event-stop lft" id="ev5">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/mehendi.png" alt="દાંડિયા રાસ"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">દાંડિયા રાસ</div>
+            <div class="km-event-dt">તા. ૧૦-૧૨-૨૦૨૬, ગુરૂવાર · રાત્રે ૯-૩૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૬. જાન આગમન -->
+        <div class="km-event-stop rgt" id="ev6">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="જાન આગમન"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">જાન આગમન</div>
+            <div class="km-event-dt">તા. ૧૧-૧૨-૨૦૨૬, શુક્રવાર · સવારે ૮-૩૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૭. હસ્ત મેળાપ -->
+        <div class="km-event-stop lft active" id="ev7">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="હસ્ત મેળાપ"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">હસ્ત મેળાપ</div>
+            <div class="km-event-dt">તા. ૧૧-૧૨-૨૦૨૬, શુક્રવાર · સવારે ૧૦-૦૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+        <div class="km-ev-gap"></div>
+
+        <!-- ૮. ભોજન સમારંભ -->
+        <div class="km-event-stop rgt" id="ev8">
+          <div class="km-event-medallion-col">
+            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="ભોજન સમારંભ"/></div>
+          </div>
+          <div class="km-event-card">
+            <div class="km-event-name">ભોજન સમારંભ</div>
+            <div class="km-event-dt">તા. ૧૧-૧૨-૨૦૨૬, શુક્રવાર · બપોરે ૧૨-૩૦ કલાકે</div>
+            <div class="km-event-venue">"શ્રીજી ફાર્મ", જૂનાગઢ</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shreeji+Farm+Zanzarda+Chowkdi+Bypass+Road+Junagadh" target="_blank" class="km-event-map-btn">📍 નકશો જુઓ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="km-gallery">
+    <div class="km-gallery-weave"></div>
+    <img class="km-gallery-parasol" src="assets/gallery-parasol.png" alt=""/>
+
+    <div class="km-mote" style="left:18%;top:38%;animation-duration:4s;animation-delay:0s"></div>
+    <div class="km-mote" style="left:52%;top:55%;animation-duration:5.5s;animation-delay:1s"></div>
+    <div class="km-mote" style="left:72%;top:32%;animation-duration:3.8s;animation-delay:2s"></div>
+    <div class="km-mote" style="left:35%;top:68%;animation-duration:6s;animation-delay:.5s"></div>
+    <div class="km-mote" style="left:85%;top:50%;animation-duration:4.5s;animation-delay:1.5s"></div>
+
+    <div class="km-toranam"></div>
+
+    <div class="km-container" style="text-align:center;padding-bottom:1.5rem;position:relative;z-index:3">
+      <h2 class="km-gallery-heading reveal">મધુર સ્મૃતિઓ</h2>
+      <p class="km-gallery-sub reveal d1">પ્રેમ અને વિશ્વાસના આ સફરની અવિસ્મરણીય ક્ષણો.</p>
+    </div>
+
+    <div class="km-gallery-grid" id="galleryGrid">
+      <div class="km-g-full">
+        <div class="km-gallery-frame" onclick="openLb(0)">
+          <img src="assets/618dff4e0d-534536433_18324616675238653_1023307852965625301_n.jpg.jpeg" alt="Photo 1" loading="lazy"/>
+          <div class="km-gallery-frame-num">1/10</div>
+        </div>
+      </div>
+      <div class="km-gallery-frame" onclick="openLb(1)"><img src="assets/c4cc91ddfb-654209778_18573193186045304_3648194887087051682_n.jpg.jpeg" alt="Photo 2" loading="lazy"/><div class="km-gallery-frame-num">2/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(2)"><img src="assets/938d8ff3f5-WhatsApp-Image-2026-08-18-at-2.12.52-PM.jpeg" alt="Photo 3" loading="lazy"/><div class="km-gallery-frame-num">3/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(3)"><img src="assets/55e442faa3-25.jpeg" alt="Photo 4" loading="lazy"/><div class="km-gallery-frame-num">4/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(4)"><img src="assets/83ace83b69-26.jpeg" alt="Photo 5" loading="lazy"/><div class="km-gallery-frame-num">5/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(5)"><img src="assets/f42440eb83-27.jpeg" alt="Photo 6" loading="lazy"/><div class="km-gallery-frame-num">6/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(6)"><img src="assets/image_15.jpeg" alt="Photo 7" loading="lazy"/><div class="km-gallery-frame-num">7/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(7)"><img src="assets/20d69634d1-29.jpeg" alt="Photo 8" loading="lazy"/><div class="km-gallery-frame-num">8/10</div></div>
+      <div class="km-gallery-frame" onclick="openLb(8)"><img src="assets/image_50.jpeg" alt="Photo 9" loading="lazy"/><div class="km-gallery-frame-num">9/10</div></div>
+      <div class="km-g-full">
+        <div class="km-gallery-frame" onclick="openLb(9)">
+          <img src="assets/image_49.jpeg" alt="Photo 10" loading="lazy"/>
+          <div class="km-gallery-frame-num">10/10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VIDEO SECTION ── -->
+  <section class="km-video">
+    <div class="km-video-wall" id="videoWall" onclick="playKishvi()">
+      <img src="assets/video-wall.jpg.jpeg" alt="Video" id="videoPoster"/>
+      <!-- Play overlay -->
+      <div class="km-video-play-overlay" id="playOverlay">
+        <div class="km-video-play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <!-- Actual video (hidden until tapped) -->
+      <div class="km-video-opening" id="videoContainer" style="display:none">
+        <video id="myVideo" src="assets/Kishvi.mp4" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="km-footer">
+    <div class="km-footer-card">
+      <img class="km-footer-art" src="assets/footer-card.jpg.jpeg" alt=""/>
+      <div class="km-footer-greeting">
+        <div class="reveal">
+          <span class="km-footer-greet-lead">આપનું સ્નેહભર્યું સાનિધ્ય અને અંતરના આશીર્વાદ</span>
+          <span class="km-footer-greet-main">સહકુટુંબ અવશ્ય પધારશો</span>
+          <span class="km-footer-greet-mark">નિમંત્રક: શ્રી જ્યોતિન્દ્ર દિનેશભાઈ કોટેચા · જૂનાગઢ</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /#main-page -->
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div id="lightbox" role="dialog" aria-label="Lightbox">
+  <div class="lb-wrap">
+    <button class="lb-close" onclick="closeLb()">✕</button>
+    <img class="lb-img" id="lbImg" src="" alt=""/>
+  </div>
+  <div class="lb-nav">
+    <button onclick="prevLb()">← પાછળ</button>
+    <button onclick="nextLb()">આગળ →</button>
+  </div>
+  <div class="lb-counter" id="lbCounter">ફોટો 1 / 10</div>
+</div>
+
+<!-- ==================== FLOATING ==================== -->
+<button class="km-floating-audio" id="audioBtn" onclick="toggleAudio()">
+  <img src="assets/km-audio-off.png" id="audioIcon" alt="Audio"/>
+</button>
+<audio id="bgAudio" loop></audio>
+
+<script>
+// ========== Gallery photo sources (10 unique photos) ==========
+var photos=[
+  'assets/618dff4e0d-534536433_18324616675238653_1023307852965625301_n.jpg.jpeg',
+  'assets/c4cc91ddfb-654209778_18573193186045304_3648194887087051682_n.jpg.jpeg',
+  'assets/938d8ff3f5-WhatsApp-Image-2026-08-18-at-2.12.52-PM.jpeg',
+  'assets/55e442faa3-25.jpeg',
+  'assets/83ace83b69-26.jpeg',
+  'assets/f42440eb83-27.jpeg',
+  'assets/image_15.jpeg',
+  'assets/20d69634d1-29.jpeg',
+  'assets/image_50.jpeg',
+  'assets/image_49.jpeg'
+];
+var curPh=0;
+
+// ========== OPEN INVITATION ==========
+function openInvitation(){
+  document.getElementById('cover').classList.add('hidden');
+  document.body.style.overflow='auto';
+  startCountdown();
+  setTimeout(function(){initScroll();buildFP();},350);
+}
+
+// ========== COUNTDOWN ==========
+var wDate=new Date('2026-12-11T10:00:00+05:30'),cdInt;
+function startCountdown(){tick();cdInt=setInterval(tick,1000)}
+function tick(){
+  var now=new Date(),diff=wDate-now;
+  if(diff<=0){
+    document.getElementById('cdNiches').style.display='none';
+    document.getElementById('cdSacred').style.display='block';
+    clearInterval(cdInt);return;
+  }
+  var d=Math.floor(diff/864e5),h=Math.floor((diff%864e5)/36e5),
+      m=Math.floor((diff%36e5)/6e4),s=Math.floor((diff%6e4)/1e3);
+  document.getElementById('cdD').textContent=pad(d);
+  document.getElementById('cdH').textContent=pad(h);
+  document.getElementById('cdM').textContent=pad(m);
+  document.getElementById('cdS').textContent=pad(s);
+}
+function pad(n){return String(n).padStart(2,'0')}
+
+// ========== FOOTPRINTS ==========
+function buildFP(){
+  var trail=document.getElementById('eventsTrail');
+  var fp=document.getElementById('fpPath');
+  var h=trail.scrollHeight;
+  fp.style.height=h+'px';fp.innerHTML='';
+  for(var i=0;i<Math.floor(h/20);i++){
+    var el=document.createElement('div');
+    el.className='km-fp '+(i%2===0?'l':'r');
+    fp.appendChild(el);
+  }
+}
+
+// ========== SCROLL REVEAL ==========
+function initScroll(){
+  var els=document.querySelectorAll('.reveal,.km-event-stop,.km-gallery-frame');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}});
+  },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(el){io.observe(el)});
+}
+
+// ========== LIGHTBOX ==========
+function openLb(i){curPh=i;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';updLb()}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='auto'}
+function prevLb(){curPh=(curPh-1+photos.length)%photos.length;updLb()}
+function nextLb(){curPh=(curPh+1)%photos.length;updLb()}
+function updLb(){
+  document.getElementById('lbImg').src=photos[curPh];
+  document.getElementById('lbCounter').textContent='ફોટો '+(curPh+1)+' / '+photos.length;
+}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLb()});
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowLeft')prevLb();
+  if(e.key==='ArrowRight')nextLb();
+  if(e.key==='Escape')closeLb();
+});
+
+// ========== RSVP ==========
+function selectRsvp(c){
+  document.getElementById('choiceYes').classList.toggle('is-on',c==='yes');
+  document.getElementById('choiceNo').classList.toggle('is-on',c==='no');
+  document.getElementById('rsvpDetails').classList.toggle('show',c==='yes');
+  document.getElementById('rsvpRegret').style.display=c==='no'?'block':'none';
+}
+function checkForm(){
+  document.getElementById('rsvpSubmit').disabled=!document.getElementById('rsvpName').value.trim();
+}
+function toggleFn(btn){btn.classList.toggle('on')}
+function submitRsvp(){
+  document.getElementById('rsvpFormArea').style.display='none';
+  document.getElementById('rsvpSuccess').classList.add('show');
+}
+
+// ========== VIDEO PLAYER ==========
+function playKishvi(){
+  var poster=document.getElementById('videoPoster');
+  var overlay=document.getElementById('playOverlay');
+  var container=document.getElementById('videoContainer');
+  var vid=document.getElementById('myVideo');
+  if(poster){poster.style.display='none';}
+  if(overlay){overlay.classList.add('hidden');overlay.style.display='none';}
+  if(container){container.style.display='block';}
+  if(vid){vid.play();}
+  document.getElementById('videoWall').onclick=null;
+}
+
+// ========== AUDIO ==========
+var muted=true;
+function toggleAudio(){
+  var a=document.getElementById('bgAudio'),ic=document.getElementById('audioIcon');
+  if(muted){a.play().catch(function(){});muted=false;ic.style.opacity='.5';}
+  else{a.pause();muted=true;ic.style.opacity='1';}
+}
+</script>
+</body>
+</html>
+
