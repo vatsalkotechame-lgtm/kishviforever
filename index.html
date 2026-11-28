@@ -412,28 +412,38 @@ body{
 }
 .km-scenery.flip{transform:scaleY(-1)}
 
+.km-couple .km-frame{
+  padding:calc(var(--km-frame-w) + .6rem) 0 calc(var(--km-frame-w) + .8rem);
+}
+.km-couple .km-scenery{
+  height:clamp(22px,5.5vw,34px);
+  margin-bottom:.4rem;
+}
+.km-couple .km-scenery.flip{
+  margin-top:.4rem;
+}
 .km-couple-heading{
   font-family:'Trajan Pro','Cinzel','Marcellus',serif;
   font-weight:700;
   color:var(--km-maroon-deep);
-  font-size:clamp(1.6rem,7vw,2.2rem);
+  font-size:clamp(1.5rem,6.5vw,2rem);
   letter-spacing:.12em;
   text-transform:uppercase;
-  line-height:1.15;margin:0 0 .3rem;
+  line-height:1.15;margin:0 0 .25rem;
 }
 .km-couple-sub{
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
   color:var(--km-green);
-  font-size:clamp(.88rem,3.4vw,1.05rem);
-  margin:0 0 1.6rem;
+  font-size:clamp(.85rem,3.2vw,1rem);
+  margin:0 0 1rem;
 }
 
 /* Staggered couple layout (matching reference) */
 .km-couple-stagger{
   display:flex;
   flex-direction:column;
-  gap:clamp(1.4rem,4.5vw,2.2rem);
+  gap:clamp(1rem,3.5vw,1.4rem);
   width:100%;
   margin:0 auto;
 }
@@ -441,7 +451,7 @@ body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:clamp(12px,3.5vw,22px);
+  gap:clamp(10px,3vw,18px);
   width:100%;
 }
 .km-couple-item.rev{
@@ -493,6 +503,7 @@ body{
   flex:1;
   min-width:0;
   margin:0;
+  padding-top:1.4rem;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -527,8 +538,8 @@ body{
 
 .km-countdown-niches{
   position:absolute;
-  top:38%;
-  bottom:21%;
+  top:48%;
+  bottom:18%;
   left:13.5%;
   right:13.5%;
   display:flex;
@@ -974,29 +985,56 @@ body{
 .km-video-wall img{display:block;width:100%;height:auto}
 .km-video-opening{
   position:absolute;
-  left:14.733%;top:29.7%;
-  width:69.667%;height:59.1%;
+  left:17.1%;top:28.5%;
+  width:65.8%;height:58.5%;
   background:#1a120a;overflow:hidden;
 }
 .km-video-opening video{display:block;width:100%;height:100%;object-fit:cover;border:none}
 .km-video-play-overlay{
   position:absolute;
-  left:14.733%;top:29.7%;
-  width:69.667%;height:59.1%;
+  left:17.1%;top:28.5%;
+  width:65.8%;height:58.5%;
   display:flex;align-items:center;justify-content:center;
   z-index:3;pointer-events:none;
-  background:rgba(26,18,10,.35);
+  background:rgba(26,18,10,.25);
   transition:opacity .3s;
 }
 .km-video-play-overlay.hidden{opacity:0;pointer-events:none}
 .km-video-play-btn{
-  width:52px;height:52px;border-radius:50%;
-  background:rgba(201,147,47,.92);
+  width:54px;height:54px;border-radius:50%;
+  background:rgba(201,147,47,.95);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 20px rgba(0,0,0,.4);
-  pointer-events:all;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  pointer-events:all;cursor:pointer;
+  transition:transform .2s;
 }
-.km-video-play-btn svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.km-video-play-btn:hover{transform:scale(1.08)}
+.km-video-play-btn svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+
+.km-insta-bar{
+  display:flex;justify-content:center;align-items:center;
+  padding:1.1rem 1rem 1.8rem;
+  background:var(--km-parchment);
+}
+.km-insta-btn{
+  display:inline-flex;align-items:center;gap:.65rem;
+  padding:.65rem 1.6rem;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  color:#fff;
+  border-radius:999px;
+  text-decoration:none;
+  font-family:'Marcellus',serif;
+  font-size:.82rem;
+  letter-spacing:.05em;
+  font-weight:600;
+  box-shadow:0 4px 16px rgba(131,58,180,.35),0 0 0 2px rgba(201,147,47,.7);
+  transition:all .25s ease;
+}
+.km-insta-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 6px 22px rgba(131,58,180,.5),0 0 0 2px var(--km-gold);
+}
+.km-insta-icon{width:20px;height:20px;fill:currentColor;flex-shrink:0}
 
 /* =========================================
    SECTION 8 — FOOTER
@@ -1077,18 +1115,14 @@ body{
 
 .km-floating-audio{
   position:fixed;bottom:1.4rem;right:1rem;z-index:800;
-  width:56px;height:56px;border-radius:50%;overflow:hidden;
+  width:54px;height:54px;border-radius:50%;overflow:hidden;
   border:3px solid var(--km-gold);cursor:pointer;
   box-shadow:0 4px 15px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;
-  background:var(--km-parchment);padding:8px;
+  background:var(--km-parchment);padding:6px;
   display:flex;align-items:center;justify-content:center;
 }
 .km-floating-audio:hover{transform:scale(1.1)}
-.km-floating-audio img{width:100%;height:100%;object-fit:contain;display:block}
-.km-audio-on{display:none}
-.km-audio-off{display:block}
-.km-floating-audio.playing .km-audio-on{display:block}
-.km-floating-audio.playing .km-audio-off{display:none}
+.km-floating-audio img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .km-floating-audio.playing{
   animation:audioPulse 2s ease-in-out infinite;
   border-color:var(--km-maroon);
@@ -1431,7 +1465,7 @@ body{
   <!-- ── VIDEO SECTION ── -->
   <section class="km-video">
     <div class="km-video-wall" id="videoWall" onclick="playKishvi()">
-      <img src="assets/video-wall.jpg.jpeg" alt="Video" id="videoPoster"/>
+      <img src="assets/our-story-wall.jpg.jpeg" alt="Our Story Video" id="videoPoster"/>
       <!-- Play overlay -->
       <div class="km-video-play-overlay" id="playOverlay">
         <div class="km-video-play-btn">
@@ -1442,6 +1476,12 @@ body{
       <div class="km-video-opening" id="videoContainer" style="display:none">
         <video id="myVideo" src="assets/Kishvi.mp4" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video>
       </div>
+    </div>
+    <div class="km-insta-bar">
+      <a href="https://www.instagram.com/kishvi.forever?lqvp=ZTdhOHNid3AxaWRr&utm_source=qr" target="_blank" rel="noopener" class="km-insta-btn">
+        <svg class="km-insta-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>@kishvi.forever on Instagram</span>
+      </a>
     </div>
   </section>
 
@@ -1475,9 +1515,8 @@ body{
 </div>
 
 <!-- ==================== FLOATING ==================== -->
-<button class="km-floating-audio" id="audioBtn" onclick="toggleAudio()">
-  <img src="assets/dhol-on.png" class="km-audio-on" alt="Audio On"/>
-  <img src="assets/dhol-off.png" class="km-audio-off" alt="Audio Off"/>
+<button class="km-floating-audio" id="audioBtn" onclick="toggleAudio()" aria-label="Audio Toggle">
+  <img src="assets/dhol-off.png" id="audioIcon" alt="Audio Toggle"/>
 </button>
 <audio id="bgAudio" src="assets/wedding-song-new.mp4" loop preload="auto"></audio>
 
@@ -1504,7 +1543,9 @@ function openInvitation(){
   startCountdown();
   // Start background audio on user click
   var bgA=document.getElementById('bgAudio');
-  if(bgA){bgA.play().catch(function(){});}
+  if(bgA){
+    bgA.play().then(function(){setAudioUI(true);}).catch(function(){});
+  }
   // Init slider & scroll
   setTimeout(function(){initScroll();buildFP();updateSlider();},350);
 }
@@ -1590,8 +1631,13 @@ function playKishvi(){
   var container=document.getElementById('videoContainer');
   var vid=document.getElementById('myVideo');
   if(poster){poster.style.display='none';}
-  if(overlay){overlay.classList.add('hidden');overlay.style.display='none';}
+  if(overlay){overlay.style.display='none';}
   if(container){container.style.display='block';}
+  // Pause background music when video plays
+  if(bgA && !bgA.paused){
+    bgA.pause();
+    setAudioUI(false);
+  }
   if(vid){vid.play();}
   document.getElementById('videoWall').onclick=null;
 }
@@ -1599,16 +1645,29 @@ function playKishvi(){
 // ========== AUDIO ==========
 var bgA=document.getElementById('bgAudio');
 var audioBtn=document.getElementById('audioBtn');
-if(bgA && audioBtn){
-  bgA.addEventListener('play',function(){audioBtn.classList.add('playing');});
-  bgA.addEventListener('pause',function(){audioBtn.classList.remove('playing');});
+var audioIcon=document.getElementById('audioIcon');
+
+function setAudioUI(playing){
+  if(audioIcon){
+    audioIcon.src = playing ? 'assets/dhol-on.png' : 'assets/dhol-off.png';
+  }
+  if(audioBtn){
+    audioBtn.classList.toggle('playing', playing);
+  }
 }
+
+if(bgA){
+  bgA.addEventListener('play',function(){setAudioUI(true);});
+  bgA.addEventListener('pause',function(){setAudioUI(false);});
+}
+
 function toggleAudio(){
   if(!bgA)return;
   if(bgA.paused){
-    bgA.play().catch(function(){});
+    bgA.play().then(function(){setAudioUI(true);}).catch(function(){});
   }else{
     bgA.pause();
+    setAudioUI(false);
   }
 }
 
