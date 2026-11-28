@@ -649,17 +649,21 @@ body{
 .km-event-stop.rgt .km-event-medallion-col{justify-content:flex-start}
 
 .km-event-medallion{
-  width:clamp(56px,14.5vw,76px);
+  width:clamp(60px,16vw,80px);
   aspect-ratio:1;border-radius:50%;
   background:var(--km-parchment);
-  box-shadow:0 0 0 1px rgba(201,147,47,.4);
+  box-shadow:0 3px 12px rgba(43,22,8,.15),0 0 0 1px rgba(201,147,47,.4);
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;
 }
-.km-event-medallion img{width:62%;height:62%;object-fit:contain}
+.km-event-medallion img{
+  width:100%;height:100%;object-fit:cover;
+  border-radius:50%;
+  transform:scale(1.05);
+  display:block;
+}
 .km-event-stop.active .km-event-medallion{
-  background:linear-gradient(135deg,rgba(201,147,47,.35),rgba(201,147,47,.12));
-  box-shadow:0 0 0 2px rgba(201,147,47,.85),0 0 18px rgba(201,147,47,.3);
+  box-shadow:0 0 0 2.5px rgba(201,147,47,.9),0 0 18px rgba(201,147,47,.4);
 }
 
 .km-event-card{
@@ -981,60 +985,71 @@ body{
    SECTION 7 — VIDEO
    ========================================= */
 .km-video{background:var(--km-parchment);position:relative;overflow:hidden}
-.km-video-wall{position:relative;cursor:pointer}
+.km-video-wall{position:relative}
 .km-video-wall img{display:block;width:100%;height:auto}
 .km-video-opening{
   position:absolute;
   left:17.1%;top:28.5%;
   width:65.8%;height:58.5%;
   background:#1a120a;overflow:hidden;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
 }
-.km-video-opening video{display:block;width:100%;height:100%;object-fit:cover;border:none}
-.km-video-play-overlay{
+.km-video-opening video{
   position:absolute;
-  left:17.1%;top:28.5%;
-  width:65.8%;height:58.5%;
-  display:flex;align-items:center;justify-content:center;
-  z-index:3;pointer-events:none;
-  background:rgba(26,18,10,.25);
-  transition:opacity .3s;
+  top:50%;left:50%;
+  width:180%;height:180%;
+  object-fit:cover;
+  transform:translate(-50%,-50%) rotate(90deg);
+  transform-origin:center center;
+  border:none;
 }
-.km-video-play-overlay.hidden{opacity:0;pointer-events:none}
-.km-video-play-btn{
-  width:54px;height:54px;border-radius:50%;
-  background:rgba(201,147,47,.95);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 20px rgba(0,0,0,.5);
-  pointer-events:all;cursor:pointer;
-  transition:transform .2s;
-}
-.km-video-play-btn:hover{transform:scale(1.08)}
-.km-video-play-btn svg{width:24px;height:24px;fill:#fff;margin-left:3px}
-
-.km-insta-bar{
-  display:flex;justify-content:center;align-items:center;
-  padding:1.1rem 1rem 1.8rem;
-  background:var(--km-parchment);
-}
-.km-insta-btn{
-  display:inline-flex;align-items:center;gap:.65rem;
-  padding:.65rem 1.6rem;
-  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
-  color:#fff;
+.km-video-sound-badge{
+  position:absolute;bottom:8px;right:8px;
+  background:rgba(43,22,8,.75);
+  border:1px solid rgba(201,147,47,.8);
+  color:#fbeeb8;
   border-radius:999px;
-  text-decoration:none;
+  padding:3px 8px;
   font-family:'Marcellus',serif;
-  font-size:.82rem;
+  font-size:.58rem;
   letter-spacing:.05em;
-  font-weight:600;
-  box-shadow:0 4px 16px rgba(131,58,180,.35),0 0 0 2px rgba(201,147,47,.7);
-  transition:all .25s ease;
+  z-index:4;
+  pointer-events:none;
 }
-.km-insta-btn:hover{
-  transform:scale(1.05);
-  box-shadow:0 6px 22px rgba(131,58,180,.5),0 0 0 2px var(--km-gold);
+
+.km-ourstory-insta{
+  display:flex;align-items:center;justify-content:center;
+  gap:.75rem;padding:.7rem 1.2rem 1.5rem;
+  background:transparent;
 }
-.km-insta-icon{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.km-ourstory-rule{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--km-gold),transparent);
+  opacity:.6;
+}
+.km-ourstory-link{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.35rem .95rem;
+  background:rgba(251,238,184,.6);
+  border:1px solid rgba(201,147,47,.7);
+  border-radius:999px;
+  color:var(--km-maroon-deep);
+  text-decoration:none;
+  box-shadow:0 2px 8px rgba(43,22,8,.08);
+  transition:all .2s ease;
+}
+.km-ourstory-link:hover{
+  background:var(--km-maroon-deep);
+  color:#fbeeb8;
+  border-color:var(--km-maroon-deep);
+  transform:scale(1.03);
+}
+.km-ourstory-icon{width:15px;height:15px;fill:currentColor;color:var(--km-gold)}
+.km-ourstory-link:hover .km-ourstory-icon{color:#fbeeb8}
+.km-ourstory-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.86rem;font-weight:600}
+.km-ourstory-tag{font-family:'Marcellus',serif;font-size:.72rem;font-weight:700;color:var(--km-maroon)}
+.km-ourstory-link:hover .km-ourstory-tag{color:#fff}
 
 /* =========================================
    SECTION 8 — FOOTER
@@ -1299,7 +1314,7 @@ body{
         <!-- ૧. સાંજીના ગીત -->
         <div class="km-event-stop lft" id="ev1">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="સાંજીના ગીત"/></div>
+            <div class="km-event-medallion"><img src="assets/ev1-sangeet.jpg" alt="સાંજીના ગીત"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">સાંજીના ગીત</div>
@@ -1313,7 +1328,7 @@ body{
         <!-- ૨. મંડપ રોપણ -->
         <div class="km-event-stop rgt" id="ev2">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="મંડપ રોપણ"/></div>
+            <div class="km-event-medallion"><img src="assets/ev2-mandap.jpg" alt="મંડપ રોપણ"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">મંડપ રોપણ</div>
@@ -1327,7 +1342,7 @@ body{
         <!-- ૩. મામેરા -->
         <div class="km-event-stop lft" id="ev3">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="મામેરા"/></div>
+            <div class="km-event-medallion"><img src="assets/ev3-mamera.jpg" alt="મામેરા"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">મામેરા</div>
@@ -1341,7 +1356,7 @@ body{
         <!-- ૪. પીઠી -->
         <div class="km-event-stop rgt" id="ev4">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="પીઠી"/></div>
+            <div class="km-event-medallion"><img src="assets/ev4-pithi.jpg" alt="પીઠી"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">પીઠી</div>
@@ -1355,7 +1370,7 @@ body{
         <!-- ૫. દાંડિયા રાસ -->
         <div class="km-event-stop lft" id="ev5">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/mehendi.png" alt="દાંડિયા રાસ"/></div>
+            <div class="km-event-medallion"><img src="assets/ev5-dandiya.jpg" alt="દાંડિયા રાસ"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">દાંડિયા રાસ</div>
@@ -1369,7 +1384,7 @@ body{
         <!-- ૬. જાન આગમન -->
         <div class="km-event-stop rgt" id="ev6">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="જાન આગમન"/></div>
+            <div class="km-event-medallion"><img src="assets/ev6-jaan.jpg" alt="જાન આગમન"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">જાન આગમન</div>
@@ -1383,7 +1398,7 @@ body{
         <!-- ૭. હસ્ત મેળાપ -->
         <div class="km-event-stop lft active" id="ev7">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/nadaswaram.png" alt="હસ્ત મેળાપ"/></div>
+            <div class="km-event-medallion"><img src="assets/ev7-hastmelap.jpg" alt="હસ્ત મેળાપ"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">હસ્ત મેળાપ</div>
@@ -1397,7 +1412,7 @@ body{
         <!-- ૮. ભોજન સમારંભ -->
         <div class="km-event-stop rgt" id="ev8">
           <div class="km-event-medallion-col">
-            <div class="km-event-medallion"><img src="assets/haldi-bowl.png" alt="ભોજન સમારંભ"/></div>
+            <div class="km-event-medallion"><img src="assets/ev8-bhojan.jpg" alt="ભોજન સમારંભ"/></div>
           </div>
           <div class="km-event-card">
             <div class="km-event-name">ભોજન સમારંભ</div>
@@ -1464,24 +1479,22 @@ body{
 
   <!-- ── VIDEO SECTION ── -->
   <section class="km-video">
-    <div class="km-video-wall" id="videoWall" onclick="playKishvi()">
+    <div class="km-video-wall" id="videoWall">
       <img src="assets/our-story-wall.jpg.jpeg" alt="Our Story Video" id="videoPoster"/>
-      <!-- Play overlay -->
-      <div class="km-video-play-overlay" id="playOverlay">
-        <div class="km-video-play-btn">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <!-- Actual video (hidden until tapped) -->
-      <div class="km-video-opening" id="videoContainer" style="display:none">
-        <video id="myVideo" src="assets/Kishvi.mp4" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video>
+      <!-- Active video playing continuously inside frame rotated 90deg -->
+      <div class="km-video-opening" id="videoContainer" onclick="toggleVideoSound()">
+        <video id="myVideo" src="assets/Kishvi.mp4" autoplay loop muted playsinline preload="auto"></video>
+        <div class="km-video-sound-badge" id="vidSoundBadge">🔊 Tap to Unmute</div>
       </div>
     </div>
-    <div class="km-insta-bar">
-      <a href="https://www.instagram.com/kishvi.forever?lqvp=ZTdhOHNid3AxaWRr&utm_source=qr" target="_blank" rel="noopener" class="km-insta-btn">
-        <svg class="km-insta-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        <span>@kishvi.forever on Instagram</span>
+    <div class="km-ourstory-insta">
+      <div class="km-ourstory-rule"></div>
+      <a href="https://www.instagram.com/p/DdteF9SpC1U/" target="_blank" rel="noopener" class="km-ourstory-link">
+        <svg class="km-ourstory-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span class="km-ourstory-text">Watch Our Story on Instagram</span>
+        <span class="km-ourstory-tag">@kishvi.forever</span>
       </a>
+      <div class="km-ourstory-rule"></div>
     </div>
   </section>
 
@@ -1624,22 +1637,19 @@ function submitRsvp(){
   document.getElementById('rsvpSuccess').classList.add('show');
 }
 
-// ========== VIDEO PLAYER ==========
-function playKishvi(){
-  var poster=document.getElementById('videoPoster');
-  var overlay=document.getElementById('playOverlay');
-  var container=document.getElementById('videoContainer');
+// ========== VIDEO SOUND ==========
+function toggleVideoSound(){
   var vid=document.getElementById('myVideo');
-  if(poster){poster.style.display='none';}
-  if(overlay){overlay.style.display='none';}
-  if(container){container.style.display='block';}
-  // Pause background music when video plays
-  if(bgA && !bgA.paused){
+  var badge=document.getElementById('vidSoundBadge');
+  if(!vid)return;
+  vid.muted=!vid.muted;
+  if(badge){
+    badge.textContent=vid.muted?'🔊 Tap to Unmute':'🔇 Muted';
+  }
+  if(!vid.muted && bgA && !bgA.paused){
     bgA.pause();
     setAudioUI(false);
   }
-  if(vid){vid.play();}
-  document.getElementById('videoWall').onclick=null;
 }
 
 // ========== AUDIO ==========
