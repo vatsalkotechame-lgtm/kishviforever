@@ -282,7 +282,7 @@ body{
 
 .km-hero-content{
   position:absolute;
-  top:20%;
+  top:23%;
   left:0;
   right:0;
   margin:0 auto;
@@ -302,7 +302,7 @@ body{
   color:var(--km-maroon);
   font-size:clamp(.95rem,3.8vw,1.15rem);
   letter-spacing:.05em;
-  margin:-1.8rem 0 1.6rem;
+  margin:.1rem 0 1.1rem;
 }
 .km-hero-names{
   display:flex;
@@ -988,7 +988,7 @@ body{
 .km-video-wall{
   position:relative;
   width:100%;
-  aspect-ratio:405 / 262;
+  aspect-ratio:394 / 260;
   overflow:hidden;
 }
 .km-video-wall img{
@@ -999,8 +999,8 @@ body{
 }
 .km-video-opening{
   position:absolute;
-  left:18.02%;top:30.92%;
-  width:65.68%;height:58.02%;
+  left:15.99%;top:30.77%;
+  width:67.77%;height:58.08%;
   background:#0a0502;overflow:hidden;
   cursor:pointer;
   display:flex;align-items:center;justify-content:center;
@@ -1008,7 +1008,7 @@ body{
 .km-video-opening video{
   position:absolute;
   top:50%;left:50%;
-  width:176%;height:176%;
+  width:56.55%;height:176.82%;
   object-fit:cover;
   transform:translate(-50%,-50%) rotate(90deg);
   transform-origin:center center;
@@ -1458,10 +1458,10 @@ body{
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="km-slider-stage" id="sliderStage">
-        <div class="km-card-slide active" onclick="onSlideClick(0)"><img src="assets/gallery-1.jpg" alt="Photo 1" loading="lazy"/><div class="km-card-slide-badge">1/25</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(1)"><img src="assets/gallery-2.jpg" alt="Photo 2" loading="lazy"/><div class="km-card-slide-badge">2/25</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(2)"><img src="assets/gallery-3.jpeg" alt="Photo 3" loading="lazy"/><div class="km-card-slide-badge">3/25</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(3)"><img src="assets/gallery-4.jpg" alt="Photo 4" loading="lazy"/><div class="km-card-slide-badge">4/25</div></div>
+        <div class="km-card-slide active" onclick="onSlideClick(0)"><img src="assets/gallery-1.jpg" alt="Photo 1"/><div class="km-card-slide-badge">1/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(1)"><img src="assets/gallery-2.jpg" alt="Photo 2"/><div class="km-card-slide-badge">2/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(2)"><img src="assets/gallery-3.jpeg" alt="Photo 3"/><div class="km-card-slide-badge">3/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(3)"><img src="assets/gallery-4.jpg" alt="Photo 4"/><div class="km-card-slide-badge">4/25</div></div>
         <div class="km-card-slide" onclick="onSlideClick(4)"><img src="assets/gallery-5.jpg" alt="Photo 5" loading="lazy"/><div class="km-card-slide-badge">5/25</div></div>
         <div class="km-card-slide" onclick="onSlideClick(5)"><img src="assets/gallery-6.jpg" alt="Photo 6" loading="lazy"/><div class="km-card-slide-badge">6/25</div></div>
         <div class="km-card-slide" onclick="onSlideClick(6)"><img src="assets/gallery-7.jpg" alt="Photo 7" loading="lazy"/><div class="km-card-slide-badge">7/25</div></div>
@@ -1524,7 +1524,7 @@ body{
       <!-- Active video playing continuously inside frame rotated 90deg -->
       <div class="km-video-opening" id="videoContainer" onclick="toggleVideoSound()">
         <video id="myVideo" src="assets/Kishvi.mp4" autoplay loop muted playsinline preload="auto"></video>
-        <div class="km-video-sound-badge" id="vidSoundBadge">🔊 Tap to Unmute</div>
+        <div class="km-video-sound-badge" id="vidSoundBadge">🔇 Tap to Unmute</div>
       </div>
     </div>
     <div class="km-ourstory-insta">
@@ -1708,13 +1708,22 @@ function toggleVideoSound(){
   }
   vid.muted=!vid.muted;
   if(badge){
-    badge.textContent=vid.muted?'🔊 Tap to Unmute':'🔇 Muted';
+    badge.textContent=vid.muted?'🔇 Tap to Unmute':'🔊 Sound ON';
   }
   if(!vid.muted && bgA && !bgA.paused){
     bgA.pause();
     setAudioUI(false);
   }
 }
+
+// Auto-start video on DOM ready
+document.addEventListener('DOMContentLoaded',function(){
+  var vid=document.getElementById('myVideo');
+  if(vid){
+    vid.muted=true;
+    vid.play().catch(function(){});
+  }
+});
 
 // ========== AUDIO ==========
 var bgA=document.getElementById('bgAudio');
