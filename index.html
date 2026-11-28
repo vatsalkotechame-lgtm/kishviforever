@@ -93,7 +93,7 @@ body{
   font-size:clamp(11px,3.2cqw,14px);
   letter-spacing:.06em;
   color:var(--km-maroon);opacity:.9;
-  margin:0;
+  margin:0 0 .5em;
 }
 
 /* Names in Great Vibes — large cursive */
@@ -282,7 +282,7 @@ body{
 
 .km-hero-content{
   position:absolute;
-  top:24%;
+  top:20%;
   left:0;
   right:0;
   margin:0 auto;
@@ -302,7 +302,7 @@ body{
   color:var(--km-maroon);
   font-size:clamp(.95rem,3.8vw,1.15rem);
   letter-spacing:.05em;
-  margin:0 0 .35rem;
+  margin:-1.8rem 0 1.6rem;
 }
 .km-hero-names{
   display:flex;
@@ -591,7 +591,7 @@ body{
   background-repeat:repeat-y;
   background-position:center top;
   mix-blend-mode:multiply;
-  opacity:.75;
+  opacity:.30;
   pointer-events:none;
 }
 
@@ -985,20 +985,30 @@ body{
    SECTION 7 — VIDEO
    ========================================= */
 .km-video{background:var(--km-parchment);position:relative;overflow:hidden}
-.km-video-wall{position:relative}
-.km-video-wall img{display:block;width:100%;height:auto}
+.km-video-wall{
+  position:relative;
+  width:100%;
+  aspect-ratio:405 / 262;
+  overflow:hidden;
+}
+.km-video-wall img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 .km-video-opening{
   position:absolute;
-  left:17.1%;top:28.5%;
-  width:65.8%;height:58.5%;
-  background:#1a120a;overflow:hidden;
+  left:18.02%;top:30.92%;
+  width:65.68%;height:58.02%;
+  background:#0a0502;overflow:hidden;
   cursor:pointer;
   display:flex;align-items:center;justify-content:center;
 }
 .km-video-opening video{
   position:absolute;
   top:50%;left:50%;
-  width:180%;height:180%;
+  width:176%;height:176%;
   object-fit:cover;
   transform:translate(-50%,-50%) rotate(90deg);
   transform-origin:center center;
@@ -1020,7 +1030,7 @@ body{
 
 .km-ourstory-insta{
   display:flex;align-items:center;justify-content:center;
-  gap:.75rem;padding:.7rem 1.2rem 1.5rem;
+  gap:.75rem;padding:.9rem 1.2rem 1.8rem;
   background:transparent;
 }
 .km-ourstory-rule{
@@ -1029,27 +1039,27 @@ body{
   opacity:.6;
 }
 .km-ourstory-link{
-  display:inline-flex;align-items:center;gap:.45rem;
-  padding:.35rem .95rem;
-  background:rgba(251,238,184,.6);
-  border:1px solid rgba(201,147,47,.7);
-  border-radius:999px;
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem .6rem;
+  background:transparent;
+  border:none;
+  border-radius:0;
   color:var(--km-maroon-deep);
   text-decoration:none;
-  box-shadow:0 2px 8px rgba(43,22,8,.08);
-  transition:all .2s ease;
+  box-shadow:none;
+  transition:transform .2s ease,opacity .2s ease;
 }
 .km-ourstory-link:hover{
-  background:var(--km-maroon-deep);
-  color:#fbeeb8;
-  border-color:var(--km-maroon-deep);
-  transform:scale(1.03);
+  background:transparent;
+  border-color:transparent;
+  transform:scale(1.04);
+  opacity:.85;
 }
-.km-ourstory-icon{width:15px;height:15px;fill:currentColor;color:var(--km-gold)}
-.km-ourstory-link:hover .km-ourstory-icon{color:#fbeeb8}
-.km-ourstory-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.86rem;font-weight:600}
-.km-ourstory-tag{font-family:'Marcellus',serif;font-size:.72rem;font-weight:700;color:var(--km-maroon)}
-.km-ourstory-link:hover .km-ourstory-tag{color:#fff}
+.km-ourstory-icon{width:18px;height:18px;fill:currentColor;color:var(--km-maroon)}
+.km-ourstory-link:hover .km-ourstory-icon{color:var(--km-maroon-deep)}
+.km-ourstory-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;font-weight:600;color:var(--km-ink)}
+.km-ourstory-tag{font-family:'Marcellus',serif;font-size:.82rem;font-weight:700;color:var(--km-maroon)}
+.km-ourstory-link:hover .km-ourstory-tag{color:var(--km-maroon-deep)}
 
 /* =========================================
    SECTION 8 — FOOTER
@@ -1448,16 +1458,31 @@ body{
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="km-slider-stage" id="sliderStage">
-        <div class="km-card-slide active" onclick="onSlideClick(0)"><img src="assets/618dff4e0d-534536433_18324616675238653_1023307852965625301_n.jpg.jpeg" alt="Photo 1" loading="lazy"/><div class="km-card-slide-badge">1/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(1)"><img src="assets/c4cc91ddfb-654209778_18573193186045304_3648194887087051682_n.jpg.jpeg" alt="Photo 2" loading="lazy"/><div class="km-card-slide-badge">2/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(2)"><img src="assets/938d8ff3f5-WhatsApp-Image-2026-08-18-at-2.12.52-PM.jpeg" alt="Photo 3" loading="lazy"/><div class="km-card-slide-badge">3/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(3)"><img src="assets/55e442faa3-25.jpeg" alt="Photo 4" loading="lazy"/><div class="km-card-slide-badge">4/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(4)"><img src="assets/83ace83b69-26.jpeg" alt="Photo 5" loading="lazy"/><div class="km-card-slide-badge">5/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(5)"><img src="assets/f42440eb83-27.jpeg" alt="Photo 6" loading="lazy"/><div class="km-card-slide-badge">6/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(6)"><img src="assets/image_15.jpeg" alt="Photo 7" loading="lazy"/><div class="km-card-slide-badge">7/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(7)"><img src="assets/20d69634d1-29.jpeg" alt="Photo 8" loading="lazy"/><div class="km-card-slide-badge">8/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(8)"><img src="assets/image_50.jpeg" alt="Photo 9" loading="lazy"/><div class="km-card-slide-badge">9/10</div></div>
-        <div class="km-card-slide" onclick="onSlideClick(9)"><img src="assets/image_49.jpeg" alt="Photo 10" loading="lazy"/><div class="km-card-slide-badge">10/10</div></div>
+        <div class="km-card-slide active" onclick="onSlideClick(0)"><img src="assets/gallery-1.jpg" alt="Photo 1" loading="lazy"/><div class="km-card-slide-badge">1/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(1)"><img src="assets/gallery-2.jpg" alt="Photo 2" loading="lazy"/><div class="km-card-slide-badge">2/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(2)"><img src="assets/gallery-3.jpeg" alt="Photo 3" loading="lazy"/><div class="km-card-slide-badge">3/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(3)"><img src="assets/gallery-4.jpg" alt="Photo 4" loading="lazy"/><div class="km-card-slide-badge">4/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(4)"><img src="assets/gallery-5.jpg" alt="Photo 5" loading="lazy"/><div class="km-card-slide-badge">5/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(5)"><img src="assets/gallery-6.jpg" alt="Photo 6" loading="lazy"/><div class="km-card-slide-badge">6/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(6)"><img src="assets/gallery-7.jpg" alt="Photo 7" loading="lazy"/><div class="km-card-slide-badge">7/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(7)"><img src="assets/gallery-8.jpg" alt="Photo 8" loading="lazy"/><div class="km-card-slide-badge">8/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(8)"><img src="assets/gallery-9.jpg" alt="Photo 9" loading="lazy"/><div class="km-card-slide-badge">9/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(9)"><img src="assets/gallery-10.jpg" alt="Photo 10" loading="lazy"/><div class="km-card-slide-badge">10/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(10)"><img src="assets/gallery-11.jpg" alt="Photo 11" loading="lazy"/><div class="km-card-slide-badge">11/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(11)"><img src="assets/gallery-12.jpg" alt="Photo 12" loading="lazy"/><div class="km-card-slide-badge">12/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(12)"><img src="assets/gallery-13.jpg" alt="Photo 13" loading="lazy"/><div class="km-card-slide-badge">13/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(13)"><img src="assets/gallery-14.jpg" alt="Photo 14" loading="lazy"/><div class="km-card-slide-badge">14/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(14)"><img src="assets/gallery-15.jpg" alt="Photo 15" loading="lazy"/><div class="km-card-slide-badge">15/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(15)"><img src="assets/gallery-16.jpg" alt="Photo 16" loading="lazy"/><div class="km-card-slide-badge">16/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(16)"><img src="assets/gallery-17.jpg" alt="Photo 17" loading="lazy"/><div class="km-card-slide-badge">17/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(17)"><img src="assets/gallery-18.jpg" alt="Photo 18" loading="lazy"/><div class="km-card-slide-badge">18/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(18)"><img src="assets/gallery-19.jpg" alt="Photo 19" loading="lazy"/><div class="km-card-slide-badge">19/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(19)"><img src="assets/gallery-20.jpg" alt="Photo 20" loading="lazy"/><div class="km-card-slide-badge">20/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(20)"><img src="assets/gallery-21.jpg" alt="Photo 21" loading="lazy"/><div class="km-card-slide-badge">21/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(21)"><img src="assets/gallery-22.jpg" alt="Photo 22" loading="lazy"/><div class="km-card-slide-badge">22/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(22)"><img src="assets/gallery-23.jpg" alt="Photo 23" loading="lazy"/><div class="km-card-slide-badge">23/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(23)"><img src="assets/gallery-24.jpg" alt="Photo 24" loading="lazy"/><div class="km-card-slide-badge">24/25</div></div>
+        <div class="km-card-slide" onclick="onSlideClick(24)"><img src="assets/gallery-25.jpg" alt="Photo 25" loading="lazy"/><div class="km-card-slide-badge">25/25</div></div>
       </div>
       <button class="km-slider-btn next-btn" onclick="slideNext()" aria-label="Next photo">
         <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
@@ -1474,6 +1499,21 @@ body{
       <div class="km-slider-dot" onclick="goToSlide(7)"></div>
       <div class="km-slider-dot" onclick="goToSlide(8)"></div>
       <div class="km-slider-dot" onclick="goToSlide(9)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(10)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(11)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(12)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(13)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(14)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(15)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(16)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(17)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(18)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(19)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(20)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(21)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(22)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(23)"></div>
+      <div class="km-slider-dot" onclick="goToSlide(24)"></div>
     </div>
   </section>
 
@@ -1524,7 +1564,7 @@ body{
     <button onclick="prevLb()">← પાછળ</button>
     <button onclick="nextLb()">આગળ →</button>
   </div>
-  <div class="lb-counter" id="lbCounter">ફોટો 1 / 10</div>
+  <div class="lb-counter" id="lbCounter">ફોટો 1 / 25</div>
 </div>
 
 <!-- ==================== FLOATING ==================== -->
@@ -1534,18 +1574,33 @@ body{
 <audio id="bgAudio" src="assets/wedding-song-new.mp4" loop preload="auto"></audio>
 
 <script>
-// ========== Gallery photo sources (10 unique photos) ==========
+// ========== Gallery photo sources (25 unique photos) ==========
 var photos=[
-  'assets/618dff4e0d-534536433_18324616675238653_1023307852965625301_n.jpg.jpeg',
-  'assets/c4cc91ddfb-654209778_18573193186045304_3648194887087051682_n.jpg.jpeg',
-  'assets/938d8ff3f5-WhatsApp-Image-2026-08-18-at-2.12.52-PM.jpeg',
-  'assets/55e442faa3-25.jpeg',
-  'assets/83ace83b69-26.jpeg',
-  'assets/f42440eb83-27.jpeg',
-  'assets/image_15.jpeg',
-  'assets/20d69634d1-29.jpeg',
-  'assets/image_50.jpeg',
-  'assets/image_49.jpeg'
+  'assets/gallery-1.jpg',
+  'assets/gallery-2.jpg',
+  'assets/gallery-3.jpeg',
+  'assets/gallery-4.jpg',
+  'assets/gallery-5.jpg',
+  'assets/gallery-6.jpg',
+  'assets/gallery-7.jpg',
+  'assets/gallery-8.jpg',
+  'assets/gallery-9.jpg',
+  'assets/gallery-10.jpg',
+  'assets/gallery-11.jpg',
+  'assets/gallery-12.jpg',
+  'assets/gallery-13.jpg',
+  'assets/gallery-14.jpg',
+  'assets/gallery-15.jpg',
+  'assets/gallery-16.jpg',
+  'assets/gallery-17.jpg',
+  'assets/gallery-18.jpg',
+  'assets/gallery-19.jpg',
+  'assets/gallery-20.jpg',
+  'assets/gallery-21.jpg',
+  'assets/gallery-22.jpg',
+  'assets/gallery-23.jpg',
+  'assets/gallery-24.jpg',
+  'assets/gallery-25.jpg'
 ];
 var curPh=0;
 
@@ -1558,6 +1613,12 @@ function openInvitation(){
   var bgA=document.getElementById('bgAudio');
   if(bgA){
     bgA.play().then(function(){setAudioUI(true);}).catch(function(){});
+  }
+  // Start Our Story video
+  var vid=document.getElementById('myVideo');
+  if(vid){
+    vid.muted=true;
+    vid.play().catch(function(){});
   }
   // Init slider & scroll
   setTimeout(function(){initScroll();buildFP();updateSlider();},350);
@@ -1642,6 +1703,9 @@ function toggleVideoSound(){
   var vid=document.getElementById('myVideo');
   var badge=document.getElementById('vidSoundBadge');
   if(!vid)return;
+  if(vid.paused){
+    vid.play().catch(function(){});
+  }
   vid.muted=!vid.muted;
   if(badge){
     badge.textContent=vid.muted?'🔊 Tap to Unmute':'🔇 Muted';
