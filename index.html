@@ -486,14 +486,15 @@ body{
   width:100%;height:100%;
   object-fit:cover;
   display:block;
+  image-orientation:from-image;
 }
 .km-couple-portrait.groom{
-  object-position:74% 28%;
-  transform:scale(1.22);
+  object-position:center 15%;
+  transform:scale(1.04);
 }
 .km-couple-portrait.bride{
-  object-position:26% 32%;
-  transform:scale(1.25);
+  object-position:center 12%;
+  transform:scale(1.04);
 }
 .km-couple-ornament{
   position:absolute;inset:0;width:100%;height:100%;
@@ -1009,9 +1010,9 @@ body{
 .km-video-opening video{
   position:absolute;
   top:50%;left:50%;
-  width:100%;height:100%;
+  width:56.55%;height:176.82%;
   object-fit:cover;
-  transform:translate(-50%,-50%) rotate(180deg);
+  transform:translate(-50%,-50%) rotate(270deg);
   transform-origin:center center;
   border:none;
 }
@@ -1032,50 +1033,23 @@ body{
 .km-ourstory-insta{
   position:relative;
   width:100%;
-  aspect-ratio:1024/390;
-  overflow:hidden;
-  cursor:pointer;
   margin-top:.4rem;
+  overflow:hidden;
 }
-.km-ourstory-insta-bg{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;
+.km-ourstory-insta-link{
   display:block;
-}
-.km-ourstory-insta-overlay{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
+  width:100%;
   text-decoration:none;
-  gap:.3rem;
-  padding:0 12%;
-  z-index:2;
-  transition:transform .25s ease,opacity .25s ease;
+  transition:transform .2s ease,opacity .2s ease;
 }
-.km-ourstory-insta-overlay:hover{opacity:.85;transform:scale(1.02)}
-.km-ourstory-insta-icon{
-  width:clamp(26px,7vw,38px);height:clamp(26px,7vw,38px);
-  fill:none;stroke:#4a1525;stroke-width:1.8;
-  margin-bottom:.15rem;
+.km-ourstory-insta-link:hover{
+  transform:scale(1.02);
+  opacity:.92;
 }
-.km-ourstory-insta-title{
-  font-family:'Cinzel','Marcellus',serif;
-  font-size:clamp(.62rem,2.8vw,.86rem);
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:#3b1420;
-  font-weight:600;
-  text-align:center;
-}
-.km-ourstory-insta-handle{
-  font-family:'Cinzel','Marcellus',serif;
-  font-size:clamp(.72rem,3.2vw,.98rem);
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:#3b1420;
-  font-weight:700;
-  text-align:center;
+.km-ourstory-insta-img{
+  display:block;
+  width:100%;
+  height:auto;
 }
 
 /* =========================================
@@ -1272,7 +1246,7 @@ body{
             <div class="km-couple-card">
               <div class="km-couple-halo"></div>
               <div class="km-couple-photo-window">
-                <img class="km-couple-portrait bride" src="assets/image_5.jpeg" alt="Urvi"/>
+                <img class="km-couple-portrait bride" src="assets/bride.jpg" alt="Urvi"/>
               </div>
               <img class="km-couple-ornament" src="assets/peacock-arch.webp" alt=""/>
             </div>
@@ -1287,7 +1261,7 @@ body{
             <div class="km-couple-card">
               <div class="km-couple-halo"></div>
               <div class="km-couple-photo-window mirror">
-                <img class="km-couple-portrait groom" src="assets/image_5.jpeg" alt="Kishan"/>
+                <img class="km-couple-portrait groom" src="assets/groom.png" alt="Kishan"/>
               </div>
               <img class="km-couple-ornament" src="assets/peacock-arch.webp" alt="" style="transform:scaleX(-1)"/>
             </div>
@@ -1545,15 +1519,8 @@ body{
       </div>
     </div>
     <div class="km-ourstory-insta">
-      <img class="km-ourstory-insta-bg" src="assets/insta-frame.webp" alt="Watch Our Story on Instagram"/>
-      <a href="https://www.instagram.com/p/DdteF9SpC1U/" target="_blank" rel="noopener" class="km-ourstory-insta-overlay">
-        <svg class="km-ourstory-insta-icon" viewBox="0 0 24 24">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <circle cx="12" cy="12" r="5"/>
-          <circle cx="17.5" cy="6.5" r="1.2" fill="#4a1525" stroke="none"/>
-        </svg>
-        <span class="km-ourstory-insta-title">WATCH OUR STORY ON INSTAGRAM</span>
-        <span class="km-ourstory-insta-handle">@KISHVI.FOREVER</span>
+      <a href="https://www.instagram.com/p/DdteF9SpC1U/" target="_blank" rel="noopener" class="km-ourstory-insta-link">
+        <img class="km-ourstory-insta-img" src="assets/insta-banner.jpg" alt="Watch Our Story on Instagram @KISHVI.FOREVER"/>
       </a>
     </div>
   </section>
